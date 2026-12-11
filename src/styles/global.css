@@ -1,0 +1,154 @@
+@import "@fontsource-variable/quicksand";
+@import "@fontsource-variable/nunito-sans";
+
+:root {
+  color-scheme: light dark;
+
+  /* identity: the blue of the name and of the typed headline, the teal of the DP logo */
+  --accent: #47a3da;
+  --accent-strong: #1f78b4;
+  --teal: #007f8b;
+
+  --bg: #eef2f5;
+  --surface: #ffffff;
+  --surface-2: #f5f8fa;
+  --ink: #16212b;
+  --ink-2: #4b5966;
+  --ink-3: #74828f;
+  --line: #dde4ea;
+  --chip: #e8f3fb;
+  --chip-ink: #1f6ea3;
+  --logo-bg: #f4f7fa;
+  --logo-orbit: #5fa9b1;
+  --logo-letters: #007f8b;
+  --logo-planet: #47a3da;
+  --shadow: 0 1px 2px rgb(16 33 48 / 0.06), 0 8px 24px rgb(16 33 48 / 0.06);
+  --shadow-hover: 0 2px 4px rgb(16 33 48 / 0.08), 0 16px 40px rgb(16 33 48 / 0.12);
+
+  --font-display: "Quicksand Variable", "Quicksand", system-ui, sans-serif;
+  --font-body: "Nunito Sans Variable", "Nunito Sans", system-ui, sans-serif;
+
+  --sidebar: 300px;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #5cb4e8;
+    --accent-strong: #7cc4ee;
+    --teal: #2fb3bf;
+    --bg: #0b131a;
+    --surface: #121d26;
+    --surface-2: #17242f;
+    --ink: #e6edf3;
+    --ink-2: #b3c0cb;
+    --ink-3: #8595a3;
+    --line: #23323e;
+    --chip: #17324a;
+    --chip-ink: #9fd3f5;
+    --logo-bg: #dfe6ec;
+    --logo-orbit: #4fa3ac;
+    --logo-letters: #7fd3db;
+    --logo-planet: #5cb4e8;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dp-logo .o {
+  fill: none;
+  stroke: var(--logo-orbit);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.dp-logo .p {
+  fill: var(--logo-planet);
+}
+.dp-logo .l {
+  fill: none;
+  stroke: var(--logo-letters);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

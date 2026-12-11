@@ -1,0 +1,1305 @@
+---
+import { Image } from "astro:assets";
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import Logo from "../components/Logo.astro";
+import profile from "../assets/profile.png";
+import {
+  person,
+  typed,
+  about,
+  skills,
+  spoken,
+  projects,
+  services,
+  experience,
+  education,
+  publications,
+  testimonials,
+  nav,
+} from "../data/site";
+
+const fields = ["All", ...new Set(projects.map((p) => p.field))];
+const years = [...new Set(publications.map((p) => p.year))];
+const year = new Date().getFullYear();
+const title = `${person.name} - ${person.role}`;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={person.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://www.davidepunzo.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={person.description} />
+    <meta property="og:url" content="https://www.davidepunzo.com/" />
+    <meta property="og:image" content="https://www.davidepunzo.com/video/hi-volume-poster.jpg" />
+    <meta name="theme-color" content="#0b131a" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a href="#home" class="topbar-brand">
+        <Logo size={36} />
+        <span>{person.name}</span>
+      </a>
+      <button class="menu-button" type="button" aria-controls="sidebar" aria-expanded="false">
+        <span class="visually-hidden">Menu</span>
+        <span class="icon-open"><Icon name="menu" /></span>
+        <span class="icon-close"><Icon name="close" /></span>
+      </button>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+          <a href="#home" class="profile" aria-label="Home">
+            <Image src={profile} alt={person.name} width={168} densities={[1, 2]} loading="eager" />
+          </a>
+          <p class="sb-name">{person.name}</p>
+          <p class="sb-role">{person.role}</p>
+
+          <div class="socials">
+            <a href={person.github} aria-label="GitHub"><Icon name="github" size={18} /></a>
+            <a href={person.linkedin} aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
+            <a href={`mailto:${person.email}`} aria-label="E-mail"><Icon name="mail" size={19} /></a>
+          </div>
+
+          <nav aria-label="Sections">
+            <ul>
+              {
+                nav.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`} data-nav={item.id}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+      </aside>
+      <div class="scrim" hidden></div>
+
+      <main id="main">
+        <!-- Home -->
+        <section id="home" class="hero" aria-label="Home">
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/video/hi-volume-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="/video/hi-volume.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-shade"></div>
+
+          <div class="hero-content">
+            <p class="hero-typed" aria-hidden="true">
+              <span class="dot">.</span>
+              <span class="typed" data-words={JSON.stringify(typed)}>{typed[0]}</span><span class="caret"></span>
+            </p>
+            <h1>{person.name}</h1>
+            <p class="hero-role">{person.role}</p>
+            <p class="hero-lead">
+              I help researchers, labs, and companies transform complex scientific data into fast, interactive visual
+              tools.
+            </p>
+            <div class="cta">
+              <a class="btn btn-primary" href="#projects">Projects <Icon name="arrow" size={18} /></a>
+              <a class="btn btn-ghost" href="#resume">Resume</a>
+              <a class="btn btn-ghost" href="#contact">Contact</a>
+            </div>
+          </div>
+
+        </section>
+
+        <div class="content">
+          <!-- About -->
+          <section id="about" class="panel">
+            <div class="about-grid">
+              <div>
+                <h2 class="title">About me</h2>
+                <div class="prose">{about.map((p) => <p>{p}</p>)}</div>
+              </div>
+              <Logo class="about-logo" size={200} label="DP" />
+            </div>
+
+            <h3 class="subtitle">Skills</h3>
+            <div class="skills">
+              {
+                skills.map((s) => (
+                  <div class="skill-group">
+                    <h4>{s.group}</h4>
+                    <ul class="chips">
+                      {s.items.map((i) => (
+                        <li>{i}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+
+            <h3 class="subtitle">Languages</h3>
+            <ul class="spoken">
+              {
+                spoken.map((l) => (
+                  <li>
+                    <strong>{l.name}</strong>
+                    <span>{l.level}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          <!-- Services -->
+          <section id="services" class="panel">
+            <h2 class="title">Services</h2>
+            <div class="services">
+              {
+                services.map((s) => (
+                  <article class="service">
+                    <span class="service-icon">
+                      <Icon name={s.icon} size={26} />
+                    </span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- Projects -->
+          <section id="projects" class="panel">
+            <h2 class="title">Projects</h2>
+            <div class="filters" role="group" aria-label="Filter the projects by field">
+              {
+                fields.map((f, i) => (
+                  <button type="button" data-filter={f} aria-pressed={i === 0 ? "true" : "false"}>
+                    {f}
+                  </button>
+                ))
+              }
+            </div>
+            <ul class="projects">
+              {
+                projects.map((p) => (
+                  <li data-field={p.field}>
+                    <a class="project" href={p.url} target="_blank" rel="noopener">
+                      <div class:list={["project-img", p.look]}>
+                        <Image src={p.image} alt="" width={320} densities={[1, 2]} />
+                      </div>
+                      <div class="project-body">
+                        <h3>
+                          {p.name} <Icon name="external" size={15} />
+                        </h3>
+                        <p>{p.text}</p>
+                        <div class="project-meta">
+                          <span class="tag">{p.field}</span>
+                          {p.role && <span class="role">{p.role}</span>}
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          <!-- Testimonials -->
+          <section class="panel" aria-labelledby="testimonials">
+            <h2 class="title" id="testimonials">Testimonials</h2>
+            <div class="quotes">
+              {
+                testimonials.map((t) => (
+                  <figure class:list={["quote", { featured: t.featured }]}>
+                    <blockquote>
+                      <p>{t.quote}</p>
+                    </blockquote>
+                    <figcaption>
+                      <Image src={t.photo} alt="" width={52} height={52} densities={[1, 2]} />
+                      <div>
+                        <strong>{t.name}</strong>
+                        <span>{t.role}</span>
+                        <em>{t.kind}</em>
+                      </div>
+                    </figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- Resume -->
+          <section id="resume" class="panel">
+            <h2 class="title">Resume</h2>
+
+            <h3 class="subtitle">Experience</h3>
+            <ol class="timeline">
+              {
+                experience.map((e) => (
+                  <li>
+                    <div class="tl-logo">
+                      <Image src={e.logo} alt="" width={44} densities={[1, 2]} />
+                    </div>
+                    <div class="tl-body">
+                      <p class="tl-when">{e.when}</p>
+                      <h4>{e.title}</h4>
+                      <p class="tl-where">{e.where}</p>
+                      {e.summary && <p>{e.summary}</p>}
+                      {e.points && (
+                        <ul>
+                          {e.points.map((pt) => (
+                            <li>{pt}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {e.links && (
+                        <>
+                          {e.links.label && <p>{e.links.label}</p>}
+                          <ul>
+                            {e.links.items.map((parts) => (
+                              <li>
+                                {parts.map((part) =>
+                                  typeof part === "string" ? (
+                                    part
+                                  ) : (
+                                    <a href={part.url} target="_blank" rel="noopener">
+                                      {part.text}
+                                    </a>
+                                  ),
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                      {e.note && <p>{e.note}</p>}
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <h3 class="subtitle">Education</h3>
+            <ol class="timeline">
+              {
+                education.map((e) => (
+                  <li>
+                    <div class="tl-logo">
+                      <Image src={e.logo} alt="" width={44} densities={[1, 2]} />
+                    </div>
+                    <div class="tl-body">
+                      <p class="tl-when">{e.when}</p>
+                      <h4>{e.title}</h4>
+                      <p class="tl-where">{e.where}</p>
+                      <p>{e.text}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <!-- Publications -->
+          <section id="publications" class="panel">
+            <h2 class="title">Scientific publications</h2>
+            <div class="pubs">
+              {
+                years.map((y) => (
+                  <div class="pub-year">
+                    <h3>{y}</h3>
+                    <ul>
+                      {publications
+                        .filter((p) => p.year === y)
+                        .map((p) => (
+                          <li>
+                            <a href={p.url} target="_blank" rel="noopener">
+                              {p.title}
+                            </a>
+                            <p>
+                              {p.authors} · <span class="venue">{p.venue}</span>
+                              <span class="tag">{p.field}</span>
+                            </p>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <!-- Contact -->
+          <section id="contact" class="panel contact">
+            <div>
+              <h2 class="title">Contact me</h2>
+              <p class="contact-lead">
+                I will be glad to hear your software needs, please contact me for scheduling a videocall.
+              </p>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-primary btn-big" href={`mailto:${person.email}`}>
+                <Icon name="mail" size={20} />
+                {person.email}
+              </a>
+              <div class="contact-links">
+                <a href={person.github}><Icon name="github" size={18} /> GitHub</a>
+                <a href={person.linkedin}><Icon name="linkedin" size={17} /> LinkedIn</a>
+              </div>
+            </div>
+          </section>
+
+          <footer class="footer">
+            <Logo size={28} />
+            <span>© {year} {person.name}</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      import "../scripts/main.ts";
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--surface);
+    border-radius: 8px;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+
+  /* Layout: the profile and the menu on the left, as in the original
+     split layout; the sections scroll on the right. */
+  .shell {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+  }
+  .sidebar-inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.75rem;
+    text-align: center;
+  }
+  .profile img {
+    width: 152px;
+    height: 152px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line), var(--shadow);
+  }
+  .sb-name {
+    margin-top: 1.4rem;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .sb-role {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--ink-3);
+    line-height: 1.45;
+    max-width: 15rem;
+  }
+  .socials {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1.25rem 0 1.75rem;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .socials a:hover {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .sidebar nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .sidebar nav a {
+    display: block;
+    padding: 0.45rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .sidebar nav a:hover {
+    color: var(--accent-strong);
+  }
+  .sidebar nav a[aria-current="true"] {
+    color: var(--accent-strong);
+    background: var(--chip);
+  }
+
+  .topbar {
+    display: none;
+  }
+  .scrim {
+    display: none;
+  }
+
+  /* Hero: the volume rendering of HI, as in the original home */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem clamp(1.5rem, 5vw, 5rem) 2rem;
+    color: #fff;
+    background: #000;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* the video on the right, fading into the black of the text side */
+  .hero-video {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(64%, 1000px);
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    z-index: -2;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.25) 50%, transparent 75%),
+      linear-gradient(0deg, rgb(0 0 0 / 0.75) 0%, transparent 30%);
+  }
+  .hero-content {
+    max-width: 40rem;
+  }
+  .hero-typed {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    min-height: 1.6em;
+  }
+  .hero-typed .dot {
+    color: #fff;
+    margin-right: 0.35em;
+  }
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 3px;
+    vertical-align: -0.15em;
+    background: #fff;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .hero h1 {
+    margin-top: 0.9rem;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  .hero-role {
+    margin-top: 0.8rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .hero-lead {
+    margin-top: 1.25rem;
+    max-width: 34rem;
+    font-size: 1.1rem;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #04121c;
+  }
+  .btn-primary:hover {
+    background: #6bb8e6;
+    color: #04121c;
+  }
+  .btn-ghost {
+    color: #fff;
+    border: 1.5px solid rgb(255 255 255 / 0.7);
+  }
+  .btn-ghost:hover {
+    color: #04121c;
+    background: #fff;
+    border-color: #fff;
+  }
+
+  /* Sections */
+  .content {
+    padding: clamp(1rem, 3vw, 2.5rem);
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+  .panel {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+  }
+  .title {
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.75rem;
+    position: relative;
+  }
+  /* the wave under the titles, from the original site */
+  .title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 66px;
+    height: 8px;
+    background: var(--accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 8'%3E%3Cpath d='M2 2c3.9 0 3.9 4 7.7 4s3.9-4 7.8-4 3.9 4 7.7 4 3.9-4 7.8-4 3.9 4 7.7 4 3.9-4 7.8-4 3.9 4 7.7 4 3.9-4 7.8-4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+      no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 8'%3E%3Cpath d='M2 2c3.9 0 3.9 4 7.7 4s3.9-4 7.8-4 3.9 4 7.7 4 3.9-4 7.8-4 3.9 4 7.7 4 3.9-4 7.8-4 3.9 4 7.7 4 3.9-4 7.8-4' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+      no-repeat;
+  }
+  .subtitle {
+    margin: 2.75rem 0 1.1rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .about-logo {
+    width: 190px;
+    height: 190px;
+  }
+  .prose {
+    display: grid;
+    gap: 1rem;
+    color: var(--ink-2);
+    max-width: 46rem;
+  }
+  .prose p:first-child {
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 1rem;
+  }
+  .skill-group {
+    padding: 1.1rem 1.2rem 1.25rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .skill-group h4 {
+    font-size: 1rem;
+    margin-bottom: 0.7rem;
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chips li,
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--chip);
+    color: var(--chip-ink);
+  }
+  .spoken {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+  }
+  .spoken li {
+    display: grid;
+  }
+  .spoken strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+  .spoken span {
+    color: var(--ink-3);
+    font-size: 0.92rem;
+  }
+
+  /* Services */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: 1rem;
+  }
+  .service {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .service-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--chip);
+    color: var(--accent-strong);
+    margin-bottom: 1rem;
+  }
+  .service h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.45rem;
+  }
+  .service p {
+    color: var(--ink-2);
+    font-size: 0.97rem;
+  }
+
+  /* Projects */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .filters button {
+    font: inherit;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filters button:hover {
+    color: var(--accent-strong);
+    border-color: var(--accent);
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #04121c;
+  }
+  .projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr));
+    gap: 1.1rem;
+  }
+  .projects li[hidden] {
+    display: none;
+  }
+  .project {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    background: var(--surface);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .project:hover {
+    color: inherit;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: transparent;
+  }
+  .project-img {
+    height: 180px;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--logo-bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .project-img img {
+    max-height: 132px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.4s;
+  }
+  .project:hover .project-img img {
+    transform: scale(1.05);
+  }
+  .project-img.photo {
+    padding: 0;
+  }
+  .project-img.photo img {
+    width: 100%;
+    height: 180px;
+    max-height: none;
+    object-fit: cover;
+  }
+  .project-img.dark {
+    background: #0f1235;
+  }
+  .project-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.2rem 1.25rem 1.3rem;
+  }
+  .project-body h3 {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .project-body h3 svg {
+    color: var(--ink-3);
+  }
+  .project-body p {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .project-meta {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .role {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* Testimonials */
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+  .quote {
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    height: 100%;
+  }
+  .quote.featured {
+    grid-column: 1 / -1;
+  }
+  .quote.featured blockquote {
+    font-size: 1.12rem;
+    color: var(--ink);
+    max-width: 62rem;
+  }
+  .quote blockquote {
+    margin: 0;
+    position: relative;
+    padding-top: 1.6rem;
+    color: var(--ink-2);
+    font-size: 0.97rem;
+  }
+  .quote blockquote::before {
+    content: "“";
+    position: absolute;
+    top: -0.6rem;
+    left: -0.1rem;
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .quote figcaption {
+    margin-top: auto;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+  .quote figcaption img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+  .quote figcaption div {
+    display: grid;
+    line-height: 1.35;
+  }
+  .quote strong {
+    font-family: var(--font-display);
+  }
+  .quote figcaption span {
+    font-size: 0.85rem;
+    color: var(--ink-3);
+  }
+  .quote em {
+    font-style: normal;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  /* Resume */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .timeline > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 56px;
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+  }
+  .timeline > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-bottom: 2.25rem;
+  }
+  .timeline > li:last-child {
+    padding-bottom: 0;
+  }
+  .tl-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 0 0 6px var(--surface);
+    overflow: hidden;
+  }
+  .tl-logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .tl-body {
+    display: grid;
+    gap: 0.6rem;
+    color: var(--ink-2);
+    font-size: 0.98rem;
+    max-width: 52rem;
+  }
+  .tl-when {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+  .tl-body h4 {
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-top: -0.35rem;
+  }
+  .tl-where {
+    margin-top: -0.4rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .tl-body ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .tl-body li::marker {
+    color: var(--accent);
+  }
+
+  /* Publications */
+  .pubs {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .pub-year {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .pub-year:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .pub-year h3 {
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+  .pub-year ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .pub-year a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.07rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pub-year a:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
+  }
+  .pub-year p {
+    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+  }
+  .venue {
+    font-style: italic;
+  }
+
+  /* Contact */
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: end;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgb(71 163 218 / 0.16), transparent 60%),
+      var(--surface);
+  }
+  .contact .title {
+    margin-bottom: 1.25rem;
+  }
+  .contact-lead {
+    font-size: 1.15rem;
+    color: var(--ink-2);
+    max-width: 30rem;
+  }
+  .contact-actions {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .btn-big {
+    font-size: 1.05rem;
+    padding: 0.95rem 1.6rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+  .contact-links a {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .contact-links a:hover {
+    color: var(--accent-strong);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.25rem 1rem;
+    color: var(--ink-3);
+    font-size: 0.88rem;
+  }
+
+  /* Tablet and phone: a top bar, and the menu slides in from the left */
+  @media (max-width: 991px) {
+    .shell {
+      display: block;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1rem;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent-strong);
+      text-decoration: none;
+    }
+    .topbar-brand svg {
+      width: 34px;
+      height: 34px;
+    }
+    .menu-button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .menu-button .icon-close,
+    .menu-button[aria-expanded="true"] .icon-open {
+      display: none;
+    }
+    .menu-button[aria-expanded="true"] .icon-close {
+      display: block;
+    }
+    .sidebar {
+      position: fixed;
+      z-index: 40;
+      top: 0;
+      left: 0;
+      width: min(320px, 86vw);
+      height: 100%;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      box-shadow: var(--shadow-hover);
+    }
+    .sidebar.open {
+      transform: none;
+    }
+    .scrim:not([hidden]) {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgb(0 0 0 / 0.45);
+    }
+    .hero {
+      min-height: calc(100svh - 61px);
+    }
+    html {
+      scroll-padding-top: 76px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    /* phone: the text on black at the top, the video as a band below it */
+    .hero {
+      justify-content: flex-start;
+      padding: 2.5rem 1.5rem 0;
+    }
+    .hero-video {
+      top: auto;
+      bottom: 0;
+      width: 100%;
+      height: 46%;
+      object-position: 50% 45%;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+    }
+    .hero-shade {
+      display: none;
+    }
+    .hero-typed {
+      letter-spacing: 0.1em;
+      font-size: 0.9rem;
+    }
+    .hero h1 {
+      margin-top: 0.6rem;
+    }
+    .hero-lead {
+      font-size: 1rem;
+    }
+    .cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 1.6rem;
+    }
+    .cta .btn {
+      justify-content: center;
+    }
+    .cta .btn-primary {
+      grid-column: 1 / -1;
+    }
+    .quote.featured blockquote {
+      font-size: 1rem;
+    }
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-logo {
+      display: none;
+    }
+    .contact {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    .pub-year {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .timeline > li:not(:last-child)::before {
+      left: 21px;
+      top: 44px;
+    }
+    .timeline > li {
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+    .tl-logo {
+      width: 44px;
+      height: 44px;
+    }
+    .tl-logo img {
+      width: 32px;
+      height: 32px;
+    }
+    .btn-big {
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+  }
+</style>
