@@ -20,7 +20,7 @@ import paolo from "../assets/people/client_2.jpg";
 
 export const person = {
   name: "Davide Punzo",
-  role: "Scientific Software and Visualization Developer",
+  role: "Scientific Software Developer",
   email: "punzodavide@hotmail.it",
   github: "https://github.com/Punzo",
   linkedin: "https://www.linkedin.com/in/davide-punzo-43a40b75/",
