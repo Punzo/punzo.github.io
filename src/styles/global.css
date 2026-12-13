@@ -151,7 +151,7 @@ img {
     animation: dp-spin 40s linear infinite;
   }
   .dp-logo-animated .inner {
-    animation: dp-spin 26s linear infinite reverse;
+    animation: dp-spin 26.46s linear infinite;
   }
   .dp-logo-animated .halo {
     animation: dp-pulse 6s ease-in-out infinite;
