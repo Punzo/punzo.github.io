@@ -22,6 +22,7 @@
   --logo-orbit: #5fa9b1;
   --logo-letters: #007f8b;
   --logo-planet: #47a3da;
+  --logo-star: #47a3da;
   --shadow: 0 1px 2px rgb(16 33 48 / 0.06), 0 8px 24px rgb(16 33 48 / 0.06);
   --shadow-hover: 0 2px 4px rgb(16 33 48 / 0.08), 0 16px 40px rgb(16 33 48 / 0.12);
 
@@ -51,6 +52,7 @@
     --logo-orbit: #4fa3ac;
     --logo-letters: #7fd3db;
     --logo-planet: #5cb4e8;
+    --logo-star: #ffffff;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
     --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.4);
   }
@@ -124,6 +126,64 @@ img {
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* the animated logo (About section) */
+.dp-logo-animated {
+  overflow: visible;
+}
+.dp-logo-animated .s {
+  fill: var(--logo-star);
+  opacity: 0.2;
+}
+.dp-logo-animated .halo {
+  fill: var(--logo-planet);
+  opacity: 0.08;
+}
+.dp-logo-animated .outer,
+.dp-logo-animated .inner,
+.dp-logo-animated .halo {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dp-logo-animated .outer {
+    animation: dp-spin 40s linear infinite;
+  }
+  .dp-logo-animated .inner {
+    animation: dp-spin 26s linear infinite reverse;
+  }
+  .dp-logo-animated .halo {
+    animation: dp-pulse 6s ease-in-out infinite;
+  }
+  .dp-logo-animated .s {
+    animation: dp-twinkle 3.5s ease-in-out infinite;
+  }
+}
+@keyframes dp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dp-pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.05;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.14;
+  }
+}
+@keyframes dp-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }
 
 :focus-visible {

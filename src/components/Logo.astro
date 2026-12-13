@@ -1,21 +1,37 @@
 ---
 // The DP logo: two orbits with their planets, the small one is the "." of
 // ".DP". The colours follow light and dark mode (global.css).
+// With `animated` the two orbits turn in opposite directions, a glow pulses
+// behind the logo and a few stars twinkle around it (still with reduced motion).
 interface Props {
   size?: number;
   class?: string;
   label?: string;
+  animated?: boolean;
 }
-const { size = 120, class: className, label } = Astro.props;
+const { size = 120, class: className, label, animated = false } = Astro.props;
+
+const outer = '<path d="M111.36 43.31A54 54 0 1 1 100.13 23.87" class="o"/><circle cx="106.77" cy="33" r="4.6" class="p"/>';
+const inner = '<path d="M19.5 66.41A41 41 0 1 1 24.86 81.12" class="o"/><circle cx="21.47" cy="74.02" r="2.7" class="p"/>';
+const letters = '<path d="M30.8 43.6H39.2A16.4 16.4 0 0 1 39.2 76.4H30.8Z" class="l"/><path d="M67.4 76.4V43.6H80A9.3 9.3 0 0 1 80 62.2H67.4" class="l"/>';
+const stars = [
+  [4, 12, 1, 0.3], [118, 96, 1.2, 1.4], [96, 2, 0.8, 2.2],
+  [10, 110, 0.9, 0.9], [120, 60, 0.7, 2.8], [40, -4, 0.8, 1.8],
+]
+  .map(([x, y, r, d]) => `<circle class="s" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${d}s"/>`)
+  .join("");
+const markup = animated
+  ? `<circle class="halo" cx="60" cy="60" r="58"/>${stars}<g class="outer">${outer}</g><g class="inner">${inner}</g>${letters}`
+  : outer + inner + letters;
 ---
 
 <svg
-  class:list={["dp-logo", className]}
+  class:list={["dp-logo", { "dp-logo-animated": animated }, className]}
   viewBox="0 0 120 120"
   width={size}
   height={size}
   role={label ? "img" : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : "true"}
-  set:html={'<path d="M111.36 43.31A54 54 0 1 1 100.13 23.87" class="o"/><path d="M19.5 66.41A41 41 0 1 1 24.86 81.12" class="o"/><circle cx="106.77" cy="33" r="4.6" class="p"/><circle cx="21.47" cy="74.02" r="2.7" class="p"/><path d="M30.8 43.6H39.2A16.4 16.4 0 0 1 39.2 76.4H30.8Z" class="l"/><path d="M67.4 76.4V43.6H80A9.3 9.3 0 0 1 80 62.2H67.4" class="l"/>'}
+  set:html={markup}
 />
