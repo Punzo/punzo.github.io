@@ -1269,9 +1269,15 @@ const title = `${person.name} - ${person.role}`;
     }
     .about-grid {
       grid-template-columns: 1fr;
+      position: relative;
     }
+    /* small, beside the "About me" title */
     .about-logo {
-      display: none;
+      position: absolute;
+      top: -0.35rem;
+      right: 0.25rem;
+      width: 64px;
+      height: 64px;
     }
     .contact {
       grid-template-columns: 1fr;
